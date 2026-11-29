@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { isCursorKey, moveCursor } from '../editor/cursor';
 import { lineCells } from '../editor/tools';
 import type { Cell, PixelDocument, Tool } from '../editor/types';
 
@@ -15,6 +16,8 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
   const lastCell = useRef<Cell | null>(null);
   const activePointer = useRef<number | null>(null);
   const [hover, setHover] = useState<Cell | null>(null);
+  const [cursor, setCursor] = useState<Cell>([0, 0]);
+  const [focused, setFocused] = useState(false);
 
   // Draw at native resolution (one canvas pixel per cell); CSS scales it up.
   useEffect(() => {
@@ -39,6 +42,8 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
   const cellAt = (event: ReactPointerEvent<HTMLCanvasElement>): Cell => {
     const rect = event.currentTarget.getBoundingClientRect();
     const size = artwork.size;
+    // A zero-sized (hidden) canvas has no geometry to map from.
+    if (rect.width === 0 || rect.height === 0) return [0, 0];
     const x = Math.min(size - 1, Math.max(0, Math.floor(((event.clientX - rect.left) / rect.width) * size)));
     const y = Math.min(size - 1, Math.max(0, Math.floor(((event.clientY - rect.top) / rect.height) * size)));
     return [x, y];
@@ -67,6 +72,23 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
     lastCell.current = cell;
   };
 
+  // Keyboard: arrows move a cursor, Enter or Space paints it. Each key press is one undo step.
+  const keyCursor: Cell = [Math.min(cursor[0], artwork.size - 1), Math.min(cursor[1], artwork.size - 1)];
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLCanvasElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (isCursorKey(event.key)) {
+      event.preventDefault();
+      setCursor(moveCursor(keyCursor, event.key, artwork.size));
+      return;
+    }
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onPaint([keyCursor]);
+      onEndStroke();
+    }
+  };
+
   const endStroke = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     if (activePointer.current !== event.pointerId) return;
     activePointer.current = null;
@@ -81,30 +103,34 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
     <div className="relative mx-auto w-full max-w-lg">
       {/* Soft shadow "stage" under the artboard */}
       <div className="absolute -inset-2 -z-10 rounded-3xl bg-gradient-to-br from-indigo-100 via-white to-pink-100 opacity-80 blur-sm" aria-hidden="true" />
-      <div className="checkerboard relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl shadow-slate-900/10">
+      <div className="checkerboard relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl shadow-slate-900/10 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-indigo-400 has-[:focus-visible]:ring-offset-2">
         <canvas
           ref={canvasRef}
-          role="img"
-          aria-label={`Drawing canvas, ${artwork.size} by ${artwork.size} pixels. Tool: ${tool}`}
-          className="absolute inset-0 h-full w-full cursor-crosshair touch-none [image-rendering:pixelated]"
+          role="application"
+          tabIndex={0}
+          aria-label={`Drawing canvas, ${artwork.size} by ${artwork.size} pixels. Tool: ${tool}. Cursor at column ${keyCursor[0] + 1}, row ${keyCursor[1] + 1}. Arrow keys move, Enter or Space paints.`}
+          className="absolute inset-0 h-full w-full cursor-crosshair touch-none [image-rendering:pixelated] focus:outline-none"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={endStroke}
           onPointerCancel={endStroke}
           onPointerLeave={() => setHover(null)}
+          onKeyDown={handleKeyDown}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
         />
         <div
           aria-hidden="true"
           className="grid-lines pointer-events-none absolute inset-0"
           style={{ backgroundSize: `${100 / artwork.size}% ${100 / artwork.size}%` }}
         />
-        {hover && (
+        {(hover ?? (focused ? keyCursor : null)) && (
           <div
             aria-hidden="true"
             className="cell-ghost pointer-events-none absolute"
             style={{
-              left: `${(hover[0] / artwork.size) * 100}%`,
-              top: `${(hover[1] / artwork.size) * 100}%`,
+              left: `${((hover ?? keyCursor)[0] / artwork.size) * 100}%`,
+              top: `${((hover ?? keyCursor)[1] / artwork.size) * 100}%`,
               width: `${100 / artwork.size}%`,
               height: `${100 / artwork.size}%`,
             }}
