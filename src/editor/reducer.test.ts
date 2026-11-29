@@ -35,7 +35,7 @@ describe('editor reducer: pencil and undo/redo', () => {
   });
 
   it('redoes an undone stroke', () => {
-    let state = run(startState(), paintAt(1, 1), { type: 'endStroke' }, { type: 'undo' }, { type: 'redo' });
+    const state = run(startState(), paintAt(1, 1), { type: 'endStroke' }, { type: 'undo' }, { type: 'redo' });
     expect(pixelAt(state.history.present, 1, 1)).toBe(RED);
     expect(canRedo(state.history)).toBe(false);
   });
@@ -55,19 +55,19 @@ describe('editor reducer: pencil and undo/redo', () => {
   });
 
   it('does not create an undo step for a stroke that changed nothing', () => {
-    const state = run(startState(), { type: 'endStroke' }, { type: 'paint', cells: [] }, { type: 'endStroke' });
+    const state = run(
+      startState(),
+      { type: 'endStroke' },
+      { type: 'paint', cells: [] },
+      { type: 'endStroke' },
+    );
     expect(state.history.past).toHaveLength(0);
   });
 
   it('clears the redo stack when a new stroke starts after undo', () => {
-    const state = run(
-      startState(),
-      paintAt(0, 0),
-      { type: 'endStroke' },
-      { type: 'undo' },
-      paintAt(5, 5),
-      { type: 'endStroke' },
-    );
+    const state = run(startState(), paintAt(0, 0), { type: 'endStroke' }, { type: 'undo' }, paintAt(5, 5), {
+      type: 'endStroke',
+    });
     expect(canRedo(state.history)).toBe(false);
     expect(pixelAt(state.history.present, 0, 0)).toBeNull();
     expect(pixelAt(state.history.present, 5, 5)).toBe(RED);
@@ -110,7 +110,12 @@ describe('editor reducer: flood fill', () => {
     // Draw a vertical wall at x=2 (full height), then fill the left side.
     let state = startState(16);
     for (let y = 0; y < 16; y++) state = run(state, paintAt(2, y));
-    state = run(state, { type: 'endStroke' }, { type: 'setColor', color: BLUE }, { type: 'setTool', tool: 'fill' });
+    state = run(
+      state,
+      { type: 'endStroke' },
+      { type: 'setColor', color: BLUE },
+      { type: 'setTool', tool: 'fill' },
+    );
     state = run(state, paintAt(0, 0), { type: 'endStroke' });
 
     const doc = state.history.present;
@@ -133,12 +138,9 @@ describe('editor reducer: flood fill', () => {
   });
 
   it('is a single undo step even when it fills many cells', () => {
-    const state = run(
-      startState(64),
-      { type: 'setTool', tool: 'fill' },
-      paintAt(10, 10),
-      { type: 'endStroke' },
-    );
+    const state = run(startState(64), { type: 'setTool', tool: 'fill' }, paintAt(10, 10), {
+      type: 'endStroke',
+    });
     expect(state.history.past).toHaveLength(1);
     expect(canUndo(state.history)).toBe(true);
   });
@@ -163,7 +165,12 @@ describe('editor reducer: document-level actions', () => {
 
   it('load replaces the document and resets history', () => {
     const loaded: PixelDocument = { size: 16, pixels: new Array<string | null>(256).fill(BLUE) };
-    const state = run(startState(16), paintAt(0, 0), { type: 'endStroke' }, { type: 'load', document: loaded });
+    const state = run(
+      startState(16),
+      paintAt(0, 0),
+      { type: 'endStroke' },
+      { type: 'load', document: loaded },
+    );
     expect(state.history.present).toBe(loaded);
     expect(state.history.past).toHaveLength(0);
   });

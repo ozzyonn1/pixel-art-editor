@@ -85,7 +85,9 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(screen.getByRole('group', { name: 'Custom colors' })).toBeInTheDocument();
-    expect(JSON.parse(window.localStorage.getItem('pixel-art-editor:custom-palette:v1')!)).toEqual(['#123456']);
+    expect(JSON.parse(window.localStorage.getItem('pixel-art-editor:custom-palette:v1')!)).toEqual([
+      '#123456',
+    ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Remove #123456 from palette' }));
     expect(screen.queryByRole('group', { name: 'Custom colors' })).not.toBeInTheDocument();

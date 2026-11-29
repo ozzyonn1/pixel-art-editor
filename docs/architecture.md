@@ -40,12 +40,12 @@ pointer event ──► Canvas computes cells (Bresenham line from last cell)
 
 `src/editor/history.ts` keeps three stacks of immutable snapshots:
 
-| Field     | Meaning                                                   |
-|-----------|-----------------------------------------------------------|
-| `past`    | Documents before each committed change (max 100)          |
-| `present` | The document currently shown                              |
-| `future`  | Documents that were undone and can be redone              |
-| `pending` | Snapshot taken when the current pointer stroke started    |
+| Field     | Meaning                                                |
+| --------- | ------------------------------------------------------ |
+| `past`    | Documents before each committed change (max 100)       |
+| `present` | The document currently shown                           |
+| `future`  | Documents that were undone and can be redone           |
+| `pending` | Snapshot taken when the current pointer stroke started |
 
 Rules:
 

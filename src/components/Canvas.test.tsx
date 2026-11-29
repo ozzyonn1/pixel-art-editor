@@ -73,10 +73,24 @@ describe('PixelCanvas pointer drawing', () => {
   it('paints the cell under the pointer and ends the stroke on release', () => {
     const { canvas, onPaint, onEndStroke } = renderCanvas();
     vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({
-      left: 0, top: 0, width: 160, height: 160, right: 160, bottom: 160, x: 0, y: 0, toJSON: () => ({}),
+      left: 0,
+      top: 0,
+      width: 160,
+      height: 160,
+      right: 160,
+      bottom: 160,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
     } as DOMRect);
 
-    fireEvent.pointerDown(canvas, { clientX: 25, clientY: 45, pointerId: 1, button: 0, pointerType: 'mouse' });
+    fireEvent.pointerDown(canvas, {
+      clientX: 25,
+      clientY: 45,
+      pointerId: 1,
+      button: 0,
+      pointerType: 'mouse',
+    });
     fireEvent.pointerUp(canvas, { clientX: 25, clientY: 45, pointerId: 1, button: 0, pointerType: 'mouse' });
 
     expect(onPaint).toHaveBeenCalledWith([[2, 4]]);
@@ -86,12 +100,32 @@ describe('PixelCanvas pointer drawing', () => {
   it('ignores a second pointer while the first is drawing', () => {
     const { canvas, onPaint, onEndStroke } = renderCanvas();
     vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({
-      left: 0, top: 0, width: 160, height: 160, right: 160, bottom: 160, x: 0, y: 0, toJSON: () => ({}),
+      left: 0,
+      top: 0,
+      width: 160,
+      height: 160,
+      right: 160,
+      bottom: 160,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
     } as DOMRect);
 
     fireEvent.pointerDown(canvas, { clientX: 5, clientY: 5, pointerId: 1, button: 0, pointerType: 'touch' });
-    fireEvent.pointerDown(canvas, { clientX: 125, clientY: 125, pointerId: 2, button: 0, pointerType: 'touch' });
-    fireEvent.pointerUp(canvas, { clientX: 125, clientY: 125, pointerId: 2, button: 0, pointerType: 'touch' });
+    fireEvent.pointerDown(canvas, {
+      clientX: 125,
+      clientY: 125,
+      pointerId: 2,
+      button: 0,
+      pointerType: 'touch',
+    });
+    fireEvent.pointerUp(canvas, {
+      clientX: 125,
+      clientY: 125,
+      pointerId: 2,
+      button: 0,
+      pointerType: 'touch',
+    });
 
     expect(onPaint).toHaveBeenCalledTimes(1);
     expect(onEndStroke).not.toHaveBeenCalled();

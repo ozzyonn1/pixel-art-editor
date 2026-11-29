@@ -1,5 +1,14 @@
 import { GRID_SIZES, type GridSize, type Tool } from '../editor/types';
-import { DownloadIcon, EraserIcon, FillIcon, LinkIcon, PencilIcon, RedoIcon, TrashIcon, UndoIcon } from './icons';
+import {
+  DownloadIcon,
+  EraserIcon,
+  FillIcon,
+  LinkIcon,
+  PencilIcon,
+  RedoIcon,
+  TrashIcon,
+  UndoIcon,
+} from './icons';
 import { FOCUS_RING, SELECT } from './styles';
 
 const TOOLS: { id: Tool; label: string; key: string; Icon: typeof PencilIcon }[] = [
@@ -34,7 +43,11 @@ export function Toolbar(props: ToolbarProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-slate-200 bg-white/80 p-2 shadow-sm backdrop-blur">
       {/* Tools: segmented group */}
-      <div role="toolbar" aria-label="Drawing tools" className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+      <div
+        role="toolbar"
+        aria-label="Drawing tools"
+        className="flex items-center gap-1 rounded-xl bg-slate-100 p-1"
+      >
         {TOOLS.map(({ id, label, key, Icon }) => (
           <button
             key={id}

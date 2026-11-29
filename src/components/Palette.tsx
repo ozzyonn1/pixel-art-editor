@@ -10,7 +10,15 @@ export interface PaletteProps {
   onRemoveCustom: (color: Color) => void;
 }
 
-function Swatch({ color, selected, onSelect }: { color: Color; selected: boolean; onSelect: (c: Color) => void }) {
+function Swatch({
+  color,
+  selected,
+  onSelect,
+}: {
+  color: Color;
+  selected: boolean;
+  onSelect: (c: Color) => void;
+}) {
   return (
     <button
       type="button"
@@ -34,7 +42,11 @@ export function Palette({ selected, customColors, onSelect, onSaveCustom, onRemo
           Palette
         </h2>
         <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 py-1 pl-1 pr-3 font-mono text-xs text-slate-600">
-          <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: selected }} aria-hidden="true" />
+          <span
+            className="h-4 w-4 rounded-full border border-black/10"
+            style={{ backgroundColor: selected }}
+            aria-hidden="true"
+          />
           {selected.toUpperCase()}
         </span>
       </div>
@@ -46,7 +58,11 @@ export function Palette({ selected, customColors, onSelect, onSaveCustom, onRemo
       </div>
 
       {customColors.length > 0 && (
-        <div role="group" aria-label="Custom colors" className="grid grid-cols-8 justify-items-center gap-2 border-t border-slate-100 pt-3">
+        <div
+          role="group"
+          aria-label="Custom colors"
+          className="grid grid-cols-8 justify-items-center gap-2 border-t border-slate-100 pt-3"
+        >
           {customColors.map((color) => (
             <div key={color} className="group relative">
               <Swatch color={color} selected={color === selected} onSelect={onSelect} />
@@ -64,7 +80,9 @@ export function Palette({ selected, customColors, onSelect, onSaveCustom, onRemo
       )}
 
       <div className="flex items-center gap-2">
-        <label className={`flex h-9 flex-1 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white pl-1 pr-3 text-sm text-slate-700 hover:bg-slate-50 ${FOCUS_RING}`}>
+        <label
+          className={`flex h-9 flex-1 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white pl-1 pr-3 text-sm text-slate-700 hover:bg-slate-50 ${FOCUS_RING}`}
+        >
           <input
             type="color"
             aria-label="Pick a custom color"

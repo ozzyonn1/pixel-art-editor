@@ -20,7 +20,10 @@ export function renderDocumentCanvas(doc: PixelDocument, scale: number = PNG_SCA
   return canvas;
 }
 
-export function exportPng(doc: PixelDocument, filename = `pixel-art-${doc.size}x${doc.size}.png`): Promise<void> {
+export function exportPng(
+  doc: PixelDocument,
+  filename = `pixel-art-${doc.size}x${doc.size}.png`,
+): Promise<void> {
   const canvas = renderDocumentCanvas(doc);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {

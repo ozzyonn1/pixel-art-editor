@@ -34,7 +34,9 @@ describe('base64url', () => {
 
 describe('URL hash encoding size', () => {
   it('encodes a blank 16x16 grid as one run', () => {
-    expect(encodeDocument(createBlankDocument(16))).toBe(`v2.16..${bytesToBase64Url(Uint8Array.from([255, 0, 1, 0]))}`);
+    expect(encodeDocument(createBlankDocument(16))).toBe(
+      `v2.16..${bytesToBase64Url(Uint8Array.from([255, 0, 1, 0]))}`,
+    );
   });
 
   it('keeps a blank 64x64 link short (17 runs, not 4096 bytes)', () => {
@@ -118,7 +120,9 @@ describe('URL hash decoding rejects invalid input', () => {
 
   it('rejects a run that points past the palette', () => {
     const [v, , colors] = valid.split('.');
-    expect(decodeDocument([v, '16', colors, bytesToBase64Url(Uint8Array.from([255, 2, 1, 0]))].join('.'))).toBeNull();
+    expect(
+      decodeDocument([v, '16', colors, bytesToBase64Url(Uint8Array.from([255, 2, 1, 0]))].join('.')),
+    ).toBeNull();
   });
 
   it('rejects invalid color entries', () => {

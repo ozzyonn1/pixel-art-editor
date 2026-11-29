@@ -45,7 +45,11 @@ describe('saveCustomColors', () => {
   });
 
   it('does not throw when storage is full or missing', () => {
-    const full = { setItem: () => { throw new Error('QuotaExceededError'); } } as unknown as Storage;
+    const full = {
+      setItem: () => {
+        throw new Error('QuotaExceededError');
+      },
+    } as unknown as Storage;
     expect(() => saveCustomColors(['#123456'], full)).not.toThrow();
     expect(() => saveCustomColors(['#123456'], undefined)).not.toThrow();
   });

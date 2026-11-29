@@ -22,7 +22,10 @@ export function loadCustomColors(storage: Storage | undefined = safeLocalStorage
   }
 }
 
-export function saveCustomColors(colors: readonly Color[], storage: Storage | undefined = safeLocalStorage()): void {
+export function saveCustomColors(
+  colors: readonly Color[],
+  storage: Storage | undefined = safeLocalStorage(),
+): void {
   if (!storage) return;
   try {
     storage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(colors));

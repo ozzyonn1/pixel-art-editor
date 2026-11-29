@@ -16,7 +16,13 @@ const CELLS: { x: number; y: number; color: string }[] = [
 
 export function Logo({ className = 'h-8 w-8' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 4 4" className={className} aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+    <svg
+      viewBox="0 0 4 4"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+      shapeRendering="crispEdges"
+    >
       <rect width="4" height="4" rx="0.6" fill="#0f172a" />
       {CELLS.map((c) => (
         <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width="1" height="1" fill={c.color} />

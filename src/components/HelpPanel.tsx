@@ -16,7 +16,9 @@ export function HelpPanel() {
         {SHORTCUTS.map((s) => (
           <div key={s.keys} className="contents">
             <dt>
-              <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-xs">{s.keys}</kbd>
+              <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-xs">
+                {s.keys}
+              </kbd>
             </dt>
             <dd>{s.action}</dd>
           </div>

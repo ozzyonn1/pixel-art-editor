@@ -16,7 +16,12 @@ function fromRows(rows: string[]): PixelDocument {
 
 describe('lineCells', () => {
   it('includes both endpoints of a horizontal line', () => {
-    expect(lineCells([1, 2], [4, 2])).toEqual([[1, 2], [2, 2], [3, 2], [4, 2]]);
+    expect(lineCells([1, 2], [4, 2])).toEqual([
+      [1, 2],
+      [2, 2],
+      [3, 2],
+      [4, 2],
+    ]);
   });
 
   it('draws a single cell when start equals end', () => {
@@ -25,7 +30,12 @@ describe('lineCells', () => {
 
   it('connects a diagonal without gaps', () => {
     const cells = lineCells([0, 0], [3, 3]);
-    expect(cells).toEqual([[0, 0], [1, 1], [2, 2], [3, 3]]);
+    expect(cells).toEqual([
+      [0, 0],
+      [1, 1],
+      [2, 2],
+      [3, 3],
+    ]);
   });
 
   it('handles steep lines in reverse direction', () => {
@@ -95,14 +105,30 @@ describe('applyTool', () => {
   });
 
   it('erases only the touched cells', () => {
-    const painted = applyTool(createBlankDocument(16), 'pencil', [[1, 1], [2, 2]], RED);
+    const painted = applyTool(
+      createBlankDocument(16),
+      'pencil',
+      [
+        [1, 1],
+        [2, 2],
+      ],
+      RED,
+    );
     const erased = applyTool(painted, 'eraser', [[1, 1]], RED);
     expect(erased.pixels[1 * 16 + 1]).toBeNull();
     expect(erased.pixels[2 * 16 + 2]).toBe(RED);
   });
 
   it('fill uses only the first cell of the gesture', () => {
-    const doc = applyTool(createBlankDocument(16), 'fill', [[0, 0], [15, 15]], BLUE);
+    const doc = applyTool(
+      createBlankDocument(16),
+      'fill',
+      [
+        [0, 0],
+        [15, 15],
+      ],
+      BLUE,
+    );
     expect(doc.pixels.every((p) => p === BLUE)).toBe(true);
   });
 });

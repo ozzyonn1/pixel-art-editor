@@ -34,13 +34,13 @@ npm run preview    # serve the production build
 
 ## Keyboard shortcuts
 
-| Keys                     | Action        |
-|--------------------------|---------------|
-| `Ctrl+Z` / `⌘Z`          | Undo          |
-| `Ctrl+Shift+Z` / `Ctrl+Y`| Redo          |
-| `P`                      | Pencil        |
-| `E`                      | Eraser        |
-| `F`                      | Fill          |
+| Keys                      | Action |
+| ------------------------- | ------ |
+| `Ctrl+Z` / `⌘Z`           | Undo   |
+| `Ctrl+Shift+Z` / `Ctrl+Y` | Redo   |
+| `P`                       | Pencil |
+| `E`                       | Eraser |
+| `F`                       | Fill   |
 
 Shortcuts are ignored while focus is in a text or select field. The same list is shown in the in-app help panel.
 

@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { isCursorKey, moveCursor } from '../editor/cursor';
 import { lineCells } from '../editor/tools';
 import type { Cell, PixelDocument, Tool } from '../editor/types';
@@ -102,7 +108,10 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
   return (
     <div className="relative mx-auto w-full max-w-lg">
       {/* Soft shadow "stage" under the artboard */}
-      <div className="absolute -inset-2 -z-10 rounded-3xl bg-gradient-to-br from-indigo-100 via-white to-pink-100 opacity-80 blur-sm" aria-hidden="true" />
+      <div
+        className="absolute -inset-2 -z-10 rounded-3xl bg-gradient-to-br from-indigo-100 via-white to-pink-100 opacity-80 blur-sm"
+        aria-hidden="true"
+      />
       <div className="checkerboard relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl shadow-slate-900/10 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-indigo-400 has-[:focus-visible]:ring-offset-2">
         <canvas
           ref={canvasRef}

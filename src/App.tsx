@@ -44,7 +44,11 @@ export default function App() {
       if (encoded === null) return;
       const nextHash = `#${encoded}`;
       if (window.location.hash !== nextHash) {
-        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+        window.history.replaceState(
+          null,
+          '',
+          `${window.location.pathname}${window.location.search}${nextHash}`,
+        );
       }
     });
     return () => window.cancelAnimationFrame(frame);
@@ -167,15 +171,15 @@ export default function App() {
 
         <aside className="flex min-w-0 flex-col gap-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <Palette
-            selected={state.color}
-            customColors={customColors}
-            onSelect={(color) => dispatch({ type: 'setColor', color })}
-            onSaveCustom={(color) => {
-              if (!savedSet.has(color)) setCustomColors((prev) => [...prev, color]);
-            }}
-            onRemoveCustom={(color) => setCustomColors((prev) => prev.filter((c) => c !== color))}
-          />
+            <Palette
+              selected={state.color}
+              customColors={customColors}
+              onSelect={(color) => dispatch({ type: 'setColor', color })}
+              onSaveCustom={(color) => {
+                if (!savedSet.has(color)) setCustomColors((prev) => [...prev, color]);
+              }}
+              onRemoveCustom={(color) => setCustomColors((prev) => prev.filter((c) => c !== color))}
+            />
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <HelpPanel />

@@ -42,7 +42,12 @@ export function floodFill(doc: PixelDocument, [x, y]: Cell, color: Color): Pixel
 }
 
 /** Applies a tool to the cells touched by one pointer event (or one stroke segment). */
-export function applyTool(doc: PixelDocument, tool: Tool, cells: readonly Cell[], color: Color): PixelDocument {
+export function applyTool(
+  doc: PixelDocument,
+  tool: Tool,
+  cells: readonly Cell[],
+  color: Color,
+): PixelDocument {
   switch (tool) {
     case 'pencil':
       return writeCells(doc, cells, color);
