@@ -2,7 +2,7 @@
 
 ![Pixelsmith editor with a pixel heart drawn on a 32×32 grid](docs/images/editor.png)
 
-A browser-only pixel art editor built with React 19, Vite, TypeScript, Tailwind CSS and the Canvas API. There is no backend: artwork lives in the URL and user palettes live in `localStorage`.
+**[Live demo](https://ozzyonn1.github.io/pixel-art-editor/)** · A browser-only pixel art editor built with React 19, Vite, TypeScript, Tailwind CSS and the Canvas API. There is no backend: artwork lives in the URL and user palettes live in `localStorage`.
 
 ## Features
 
