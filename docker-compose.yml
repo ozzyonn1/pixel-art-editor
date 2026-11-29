@@ -4,9 +4,9 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-pixelsmith}
+      POSTGRES_USER: ${POSTGRES_USER:-pixeloom}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: ${POSTGRES_DB:-pixelsmith}
+      POSTGRES_DB: ${POSTGRES_DB:-pixeloom}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -23,9 +23,9 @@ services:
     environment:
       DATABASE_HOST: db
       DATABASE_PORT: 5432
-      DATABASE_USER: ${POSTGRES_USER:-pixelsmith}
+      DATABASE_USER: ${POSTGRES_USER:-pixeloom}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      DATABASE_NAME: ${POSTGRES_DB:-pixelsmith}
+      DATABASE_NAME: ${POSTGRES_DB:-pixeloom}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
       PORT: 3000
     ports:

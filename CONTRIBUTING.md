@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for looking at Pixelsmith. This is a portfolio project, so the bar is clarity and tested behavior rather than feature count.
+Thanks for looking at Pixeloom. This is a portfolio project, so the bar is clarity and tested behavior rather than feature count.
 
 ## Setup
 

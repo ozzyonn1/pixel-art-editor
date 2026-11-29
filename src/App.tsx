@@ -154,7 +154,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <Logo />
             <div>
-              <h1 className="text-base font-bold leading-none tracking-tight">Pixelsmith</h1>
+              <h1 className="text-base font-bold leading-none tracking-tight">Pixeloom</h1>
               <p className="mt-1 hidden text-xs text-slate-500 sm:block">Pixel art in your browser</p>
             </div>
           </div>

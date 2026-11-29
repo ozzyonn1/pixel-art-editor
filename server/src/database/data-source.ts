@@ -10,9 +10,9 @@ export const dataSourceOptions: DataSourceOptions = {
   type: 'postgres',
   host: process.env.DATABASE_HOST ?? 'localhost',
   port: Number(process.env.DATABASE_PORT ?? 5432),
-  username: process.env.DATABASE_USER ?? 'pixelsmith',
+  username: process.env.DATABASE_USER ?? 'pixeloom',
   password: process.env.DATABASE_PASSWORD,
-  database: process.env.DATABASE_NAME ?? 'pixelsmith',
+  database: process.env.DATABASE_NAME ?? 'pixeloom',
   entities: [Artwork],
   migrations: [__dirname + '/migrations/*.{ts,js}'],
   // Schema changes only go through migrations, never through synchronize.

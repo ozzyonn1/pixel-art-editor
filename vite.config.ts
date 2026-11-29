@@ -2,8 +2,8 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages serves the demo from /pixel-art-editor/; local dev and tests use /.
-const base = process.env.GITHUB_ACTIONS ? '/pixel-art-editor/' : '/';
+// GitHub Pages serves the demo from /pixeloom/; local dev and tests use /.
+const base = process.env.GITHUB_ACTIONS ? '/pixeloom/' : '/';
 
 export default defineConfig({
   base,

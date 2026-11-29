@@ -1,8 +1,8 @@
 {
-  "name": "pixel-art-editor-api",
+  "name": "pixeloom-api",
   "private": true,
   "version": "0.1.0",
-  "description": "Pixelsmith API: save and load pixel artworks",
+  "description": "Pixeloom API: save and load pixel artworks",
   "license": "UNLICENSED",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

@@ -1,10 +1,10 @@
-# Pixelsmith: Pixel Art Editor
+# Pixeloom: Pixel Art Editor
 
-[![CI](https://github.com/ozzyonn1/pixel-art-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/ozzyonn1/pixel-art-editor/actions/workflows/ci.yml)
+[![CI](https://github.com/ozzyonn1/pixeloom/actions/workflows/ci.yml/badge.svg)](https://github.com/ozzyonn1/pixeloom/actions/workflows/ci.yml)
 
-![Pixelsmith editor with a pixel heart drawn on a 32×32 grid](docs/images/editor.png)
+![Pixeloom editor with a pixel heart drawn on a 32×32 grid](docs/images/editor.png)
 
-**[Live demo](https://ozzyonn1.github.io/pixel-art-editor/)** · A pixel art editor that runs in the browser. Drawing, undo/redo and share links work with no server. An optional NestJS API lets you save artworks and load them by id.
+**[Live demo](https://ozzyonn1.github.io/pixeloom/)** · A pixel art editor that runs in the browser. Drawing, undo/redo and share links work with no server. An optional NestJS API lets you save artworks and load them by id.
 
 ## Features
 
@@ -20,7 +20,7 @@
 
 ## Live demo
 
-**https://ozzyonn1.github.io/pixel-art-editor/**
+**https://ozzyonn1.github.io/pixeloom/**
 
 The demo is a static build with no API behind it. Drawing, share links and PNG export work there. **Save** reports that the server is unreachable, and the URL-hash link still works. Run the API locally to try saving (see below).
 

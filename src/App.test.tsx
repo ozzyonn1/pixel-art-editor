@@ -91,7 +91,7 @@ describe('App server integration', () => {
 describe('App', () => {
   it('renders the editor with a default 32x32 grid', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Pixelsmith' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pixeloom' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Grid size' })).toHaveValue('32');
     expect(canvas()).toHaveAccessibleName(/32 by 32/);
   });

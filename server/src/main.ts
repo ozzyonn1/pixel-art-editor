@@ -20,7 +20,7 @@ async function bootstrap(): Promise<void> {
   );
 
   const swagger = new DocumentBuilder()
-    .setTitle('Pixelsmith API')
+    .setTitle('Pixeloom API')
     .setDescription('Save and load pixel art grids.')
     .setVersion('0.1.0')
     .build();
