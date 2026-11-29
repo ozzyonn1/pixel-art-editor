@@ -150,7 +150,7 @@ export default function App() {
   return (
     <div className="dot-grid min-h-dvh text-slate-900">
       <header className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-3">
             <Logo />
             <div>
@@ -169,7 +169,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-5xl gap-6 p-4 sm:p-6 lg:grid-cols-[1fr_280px]">
+      <main className="mx-auto grid max-w-6xl gap-6 p-4 sm:p-6 lg:grid-cols-[1fr_280px]">
         <section aria-label="Editor" className="flex min-w-0 flex-col gap-4">
           <Toolbar
             size={present.size}
