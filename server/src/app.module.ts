@@ -1,5 +1,8 @@
 import { Controller, Get, Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ArtworksModule } from './artworks/artworks.module';
+import { dataSourceOptions } from './database/data-source';
 
 @ApiTags('health')
 @Controller('health')
@@ -11,5 +14,8 @@ class HealthController {
   }
 }
 
-@Module({ controllers: [HealthController] })
+@Module({
+  imports: [TypeOrmModule.forRoot(dataSourceOptions), ArtworksModule],
+  controllers: [HealthController],
+})
 export class AppModule {}
