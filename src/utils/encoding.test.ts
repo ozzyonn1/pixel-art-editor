@@ -32,6 +32,24 @@ describe('base64url', () => {
   });
 });
 
+describe('URL hash encoding size', () => {
+  it('encodes a blank 16x16 grid as one run', () => {
+    expect(encodeDocument(createBlankDocument(16))).toBe(`v2.16..${bytesToBase64Url(Uint8Array.from([255, 0, 1, 0]))}`);
+  });
+
+  it('keeps a blank 64x64 link short (17 runs, not 4096 bytes)', () => {
+    expect(encodeDocument(createBlankDocument(64))!.length).toBeLessThan(70);
+  });
+
+  it('still decodes legacy v1 links', () => {
+    const bytes = new Uint8Array(256);
+    bytes[0] = 1;
+    const decoded = decodeDocument(`v1.16.ff004d.${bytesToBase64Url(bytes)}`)!;
+    expect(decoded.pixels[0]).toBe('#ff004d');
+    expect(decoded.pixels[1]).toBeNull();
+  });
+});
+
 describe('URL hash encoding round-trip', () => {
   it.each<GridSize>([16, 32, 64])('round-trips an empty %i grid', (size) => {
     const doc = createBlankDocument(size);
@@ -81,7 +99,7 @@ describe('URL hash decoding rejects invalid input', () => {
   });
 
   it('rejects an unknown version', () => {
-    expect(decodeDocument(valid.replace('v1.', 'v9.'))).toBeNull();
+    expect(decodeDocument(valid.replace('v2.', 'v9.'))).toBeNull();
   });
 
   it('rejects sizes other than 16, 32 and 64', () => {
@@ -89,11 +107,18 @@ describe('URL hash decoding rejects invalid input', () => {
     expect(decodeDocument(valid.replace('.16.', '.8.'))).toBeNull();
   });
 
-  it('rejects pixel data whose length does not match the size', () => {
-    const [v, , colors, data] = valid.split('.');
-    const shortData = bytesToBase64Url(new Uint8Array(100));
-    expect(decodeDocument([v, '16', colors, shortData].join('.'))).toBeNull();
-    expect(decodeDocument([v, '16', colors, data + 'AAAA'].join('.'))).toBeNull();
+  it('rejects run data that does not cover the grid exactly', () => {
+    const [v, , colors] = valid.split('.');
+    const encode = (bytes: number[]) => [v, '16', colors, bytesToBase64Url(Uint8Array.from(bytes))].join('.');
+    expect(decodeDocument(encode([255, 0]))).toBeNull(); // 255 pixels, grid needs 256
+    expect(decodeDocument(encode([255, 0, 2, 0]))).toBeNull(); // 257 pixels, overflows the grid
+    expect(decodeDocument(encode([0, 0, 255, 0, 1, 0]))).toBeNull(); // zero-length run
+    expect(decodeDocument(encode([255, 0, 1]))).toBeNull(); // odd number of bytes
+  });
+
+  it('rejects a run that points past the palette', () => {
+    const [v, , colors] = valid.split('.');
+    expect(decodeDocument([v, '16', colors, bytesToBase64Url(Uint8Array.from([255, 2, 1, 0]))].join('.'))).toBeNull();
   });
 
   it('rejects invalid color entries', () => {
