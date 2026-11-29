@@ -13,6 +13,7 @@ interface CanvasProps {
 export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lastCell = useRef<Cell | null>(null);
+  const activePointer = useRef<number | null>(null);
   const [hover, setHover] = useState<Cell | null>(null);
 
   // Draw at native resolution (one canvas pixel per cell); CSS scales it up.
@@ -43,8 +44,12 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
     return [x, y];
   };
 
+  // Only one pointer draws at a time. A second finger is ignored until the first lifts,
+  // so it cannot overwrite the stroke's last cell or end it early.
   const handlePointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (activePointer.current !== null) return;
+    activePointer.current = event.pointerId;
     event.currentTarget.setPointerCapture(event.pointerId);
     const cell = cellAt(event);
     lastCell.current = cell;
@@ -52,9 +57,10 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
-    const last = lastCell.current;
     const cell = cellAt(event);
     setHover((prev) => (prev && prev[0] === cell[0] && prev[1] === cell[1] ? prev : cell));
+    if (activePointer.current !== event.pointerId) return;
+    const last = lastCell.current;
     if (!last || tool === 'fill') return;
     if (cell[0] === last[0] && cell[1] === last[1]) return;
     onPaint(lineCells(last, cell));
@@ -62,7 +68,8 @@ export function PixelCanvas({ artwork, tool, onPaint, onEndStroke }: CanvasProps
   };
 
   const endStroke = (event: ReactPointerEvent<HTMLCanvasElement>) => {
-    if (!lastCell.current) return;
+    if (activePointer.current !== event.pointerId) return;
+    activePointer.current = null;
     lastCell.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
