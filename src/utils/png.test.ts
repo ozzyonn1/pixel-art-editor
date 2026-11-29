@@ -12,9 +12,10 @@ describe('renderDocumentCanvas', () => {
     const ctx = { fillStyle: '', fillRect } as unknown as CanvasRenderingContext2D;
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx);
 
-    const doc = createBlankDocument(16);
-    doc.pixels[0] = '#ff004d';
-    doc.pixels[17] = '#29adff';
+    const pixels = [...createBlankDocument(16).pixels];
+    pixels[0] = '#ff004d';
+    pixels[17] = '#29adff';
+    const doc = { size: 16 as const, pixels };
 
     const canvas = renderDocumentCanvas(doc);
     expect(canvas.width).toBe(16 * PNG_SCALE);
