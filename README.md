@@ -14,6 +14,12 @@
 - Share link: the artwork is encoded in the URL hash
 - Works with mouse, pen and touch; responsive down to 360 px wide
 
+## Live demo
+
+Try it in the browser: **https://ozzyonn1.github.io/pixel-art-editor/**
+
+The demo is built from `main` by `.github/workflows/pages.yml`. A share link copied from the demo starts with the demo's address, so it opens the same artwork there.
+
 ## Run it
 
 Requires Node.js 20 or newer.
@@ -58,7 +64,7 @@ https://<host>/#v1.<size>.<colors>.<data>
 
 The address bar updates on every change, so copying the address is the same as copying the share link. **Copy share link** puts the full URL on the clipboard. Opening a link with a valid hash restores the artwork. An invalid hash is ignored and you get a blank grid.
 
-Limit: a drawing can use at most 255 distinct colors. Beyond that, the share link is unavailable and the editor says so.
+Limit: a drawing can use at most 255 distinct colors. Beyond that, the editor shows a notice, the share link is paused, and the address bar keeps the last valid link. PNG export still works.
 
 ## Project layout
 
