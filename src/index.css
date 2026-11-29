@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Soft dot-grid backdrop, like graph paper. */
+.dot-grid {
+  background-color: #f8fafc;
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+/* Transparent cells are shown on a checkerboard. */
+.checkerboard {
+  background-color: #ffffff;
+  background-image: conic-gradient(#e2e8f0 25%, transparent 0 50%, #e2e8f0 0 75%, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Cell grid lines; background-size is set inline per grid size. */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+}
+
+/* Hover preview of the cell under the pointer. */
+.cell-ghost {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85), 0 0 0 1px rgba(15, 23, 42, 0.5);
+  transition: left 60ms linear, top 60ms linear;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-toast {
+  animation: toast-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast,
+  .cell-ghost {
+    animation: none;
+    transition: none;
+  }
+}
