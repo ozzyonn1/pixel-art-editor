@@ -154,7 +154,7 @@ Limit: a drawing can use at most 255 distinct colors. Beyond that, the editor sh
 
 ## Performance
 
-Measured with `PERF=1 npm run e2e -- e2e/perf.spec.ts --project=desktop` on the development machine, in headless Microsoft Edge, on a 64×64 grid:
+Measured on the development machine, in headless Microsoft Edge, on a 64×64 grid. Run it with `PERF=1 npm run e2e -- e2e/perf.spec.ts --project=desktop` (PowerShell: `$env:PERF=1; npm run e2e -- e2e/perf.spec.ts --project=desktop`):
 
 | Measure                        | Result      |
 | ------------------------------ | ----------- |
