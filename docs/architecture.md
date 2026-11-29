@@ -70,6 +70,33 @@ On load, `readDocumentFromHash` decodes and validates the hash. Invalid input fa
 
 `PixelCanvas` uses Pointer Events with `touch-action: none` and `setPointerCapture`, so one code path handles mouse, pen and touch. Each event maps client coordinates to a cell index. Fast moves are filled in with a Bresenham line so there are no gaps.
 
+## Keyboard drawing
+
+The canvas is focusable (`role="application"`). Arrow keys move a cursor, clamped to the grid by the pure function `moveCursor` in `src/editor/cursor.ts`. Enter or Space dispatches a paint for the cursor cell followed by `endStroke`, so each key press is one undo step.
+
+## Saving to the server
+
+```
+Save click ─► saveArtwork(doc) ─► toArtworkPayload ─► POST /artworks ─► { id }
+                                                              │
+   state.saved = { id, doc } ◄────────────────────────────────┘
+   Share link ─► serverLinked (saved.doc === present) ? /artworks/<id> : #v2 hash
+```
+
+- The API payload is one byte per cell (`src/utils/artwork-payload.ts`). The URL hash stays run-length encoded. Both formats share `indexPixels`, so palette rules are identical.
+- A server link is used only while the canvas still shows the saved document. Because documents are immutable, comparing references is enough to detect a change.
+- Opening `?artwork=<id>` loads the artwork through `GET /artworks/:id` on startup. Failures show a status message and leave the editor usable.
+
+## Server
+
+`server/` is a NestJS app with three layers:
+
+- **Controller** (`artworks.controller.ts`): routes, Swagger metadata, and the UUID check (`ParseUUIDPipe`).
+- **DTOs** (`dto/`): `class-validator` rules, including `IsPixelDataForGrid`, which checks `pixels` against the sibling `width`, `height` and `palette`. The check uses `pixelDataError` from `pixel-data.ts`, which the unit tests cover directly.
+- **Service and entity** (`artworks.service.ts`, `artwork.entity.ts`): TypeORM. The schema comes from a migration (`database/migrations/`). `synchronize` is off, and migrations run when the app starts.
+
+The e2e suite runs the same app module against PostgreSQL, so the tests exercise the migrations, not a mocked schema.
+
 ## Performance
 
 Each change redraws the canvas at native resolution (one canvas pixel per cell) and lets CSS scale it up with `image-rendering: pixelated`. A 64×64 redraw is 4096 `fillRect` calls at most, which is cheap per frame. The reducer copies the 4096-entry array only when a cell changes.
