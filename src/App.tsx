@@ -30,15 +30,24 @@ export default function App() {
   const [state, dispatch] = useReducer(editorReducer, undefined, initialState);
   const [customColors, setCustomColors] = useState<Color[]>(() => loadCustomColors());
   const [shareStatus, setShareStatus] = useState('');
+  const [shareable, setShareable] = useState(true);
   const { present } = state.history;
 
-  // Keep the URL hash in sync with the artwork so the address bar is always a share link.
+  // Keep the URL hash in sync with the artwork. Updates are coalesced to one per
+  // animation frame, so a fast drag re-encodes at most once per frame.
+  // If the artwork cannot be encoded (more than 255 colors), the last valid hash
+  // is kept instead of being cleared, and the UI says the link is paused.
   useEffect(() => {
-    const encoded = encodeDocument(present);
-    const nextHash = encoded === null ? '' : `#${encoded}`;
-    if (window.location.hash !== nextHash) {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
-    }
+    const frame = window.requestAnimationFrame(() => {
+      const encoded = encodeDocument(present);
+      setShareable(encoded !== null);
+      if (encoded === null) return;
+      const nextHash = `#${encoded}`;
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [present]);
 
   useEffect(() => {
@@ -143,6 +152,11 @@ export default function App() {
             aria-live="polite"
             className="flex min-h-6 items-center justify-center text-sm text-slate-600 transition-opacity"
           >
+            {!shareable && (
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-900">
+                Too many colors for a share link (max 255). The link is paused; PNG export still works.
+              </span>
+            )}
             {shareStatus && (
               <span className="animate-toast rounded-full bg-slate-900 px-3 py-1 text-white shadow-lg">
                 {shareStatus}
