@@ -29,7 +29,8 @@ export class CreateArtworkDto {
     description:
       'Base64url of one byte per cell, row-major. 0 = transparent, n = palette[n - 1]. ' +
       'Length must match width x height.',
-    example: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    example:
+      'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
   })
   @IsString()
   @IsPixelDataForGrid()

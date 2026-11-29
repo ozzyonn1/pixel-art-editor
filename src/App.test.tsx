@@ -64,7 +64,10 @@ describe('App server integration', () => {
       createdAt: '2024-01-01T00:00:00.000Z',
     };
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } }),
+      new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
     );
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);

@@ -50,7 +50,12 @@ describe('saveArtwork', () => {
 
 describe('loadArtwork', () => {
   it('fetches and rebuilds the artwork', async () => {
-    const payload = { width: 16, height: 16, palette: ['#ff004d'], pixels: Buffer.alloc(256, 1).toString('base64url') };
+    const payload = {
+      width: 16,
+      height: 16,
+      palette: ['#ff004d'],
+      pixels: Buffer.alloc(256, 1).toString('base64url'),
+    };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse({ id: ID, ...payload, createdAt: 'x' })));
 
     const doc = await loadArtwork(ID);

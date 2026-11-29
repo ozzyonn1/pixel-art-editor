@@ -38,7 +38,12 @@ describe('artwork payload', () => {
   it('rejects palette indices that point past the palette', () => {
     const bytes = Buffer.alloc(256, 0);
     bytes[0] = 3;
-    const payload = { width: 16 as const, height: 16 as const, palette: ['#000000'], pixels: bytes.toString('base64url') };
+    const payload = {
+      width: 16 as const,
+      height: 16 as const,
+      palette: ['#000000'],
+      pixels: bytes.toString('base64url'),
+    };
     expect(fromArtworkPayload(payload)).toBeNull();
   });
 });
