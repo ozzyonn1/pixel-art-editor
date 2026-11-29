@@ -43,7 +43,11 @@ export function base64UrlToBytes(text: string): Uint8Array | null {
   return bytes;
 }
 
-export function encodeDocument(doc: PixelDocument): string | null {
+/**
+ * Maps every cell to a palette index: 0 = transparent, n = colors[n - 1].
+ * Colors are listed in first-use order. Returns null when there are more than 255 colors.
+ */
+export function indexPixels(doc: PixelDocument): { colors: Color[]; indices: Uint8Array } | null {
   const colors: Color[] = [];
   const indexByColor = new Map<Color, number>();
   const indices = new Uint8Array(doc.pixels.length);
@@ -61,6 +65,13 @@ export function encodeDocument(doc: PixelDocument): string | null {
     }
     indices[i] = index;
   }
+  return { colors, indices };
+}
+
+export function encodeDocument(doc: PixelDocument): string | null {
+  const indexed = indexPixels(doc);
+  if (indexed === null) return null;
+  const { colors, indices } = indexed;
 
   // Run-length encode: [count, index] pairs, each count at most MAX_RUN.
   const runs: number[] = [];
