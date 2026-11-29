@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { PixelCanvas } from './components/Canvas';
 import { HelpPanel } from './components/HelpPanel';
 import { Logo } from './components/Logo';
@@ -9,7 +9,8 @@ import { createBlankDocument } from './editor/document';
 import { canRedo, canUndo } from './editor/history';
 import { createEditorState, editorReducer } from './editor/reducer';
 import { DEFAULT_PALETTE } from './editor/palette';
-import type { Color, GridSize, Tool } from './editor/types';
+import type { Color, GridSize, PixelDocument, Tool } from './editor/types';
+import { artworkUrl, isArtworkId, loadArtwork, saveArtwork } from './utils/api';
 import { buildShareUrl, encodeDocument, readDocumentFromHash } from './utils/encoding';
 import { exportPng } from './utils/png';
 import { loadCustomColors, saveCustomColors } from './utils/palette-storage';
@@ -31,7 +32,31 @@ export default function App() {
   const [customColors, setCustomColors] = useState<Color[]>(() => loadCustomColors());
   const [shareStatus, setShareStatus] = useState('');
   const [shareable, setShareable] = useState(true);
+  // The last artwork saved to the server, with the document it holds. The server link
+  // is used only while the canvas still shows that exact document.
+  const [saved, setSaved] = useState<{ id: string; doc: PixelDocument } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const loadedFromServer = useRef(false);
   const { present } = state.history;
+  const serverLinked = saved !== null && saved.doc === present;
+
+  // Opening /?artwork=<id> loads that artwork from the API. If the API is down, the
+  // editor keeps working with the default grid or the URL-hash artwork.
+  useEffect(() => {
+    if (loadedFromServer.current) return;
+    loadedFromServer.current = true;
+    const id = new URLSearchParams(window.location.search).get('artwork');
+    if (!id || !isArtworkId(id)) return;
+    loadArtwork(id)
+      .then((doc) => {
+        dispatch({ type: 'load', document: doc });
+        setSaved({ id, doc });
+        setShareStatus('Loaded from server.');
+      })
+      .catch((error: unknown) => {
+        setShareStatus(error instanceof Error ? error.message : 'Could not load the artwork.');
+      });
+  }, []);
 
   // Keep the URL hash in sync with the artwork. Updates are coalesced to one per
   // animation frame, so a fast drag re-encodes at most once per frame.
@@ -89,16 +114,30 @@ export default function App() {
   }, []);
 
   const handleCopyLink = async () => {
-    const url = buildShareUrl(present, window.location.href);
+    const url = serverLinked && saved ? artworkUrl(saved.id) : buildShareUrl(present, window.location.href);
     if (url === null) {
       setShareStatus('Too many distinct colors to share (max 255).');
       return;
     }
     try {
       await navigator.clipboard.writeText(url);
-      setShareStatus('Share link copied.');
+      setShareStatus(serverLinked ? 'Server link copied.' : 'Share link copied.');
     } catch {
       setShareStatus('Copy failed. The link is in the address bar.');
+    }
+  };
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const { id } = await saveArtwork(present);
+      setSaved({ id, doc: present });
+      setShareStatus('Saved. The share link now points to the server copy.');
+    } catch (error: unknown) {
+      const reason = error instanceof Error ? error.message : 'Save failed.';
+      setShareStatus(`${reason} The URL-hash link still works.`);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -144,6 +183,8 @@ export default function App() {
             onClear={() => dispatch({ type: 'clear' })}
             onExportPng={handleExport}
             onCopyLink={() => void handleCopyLink()}
+            onSaveToServer={() => void handleSave()}
+            saving={saving}
           />
           <PixelCanvas
             artwork={present}

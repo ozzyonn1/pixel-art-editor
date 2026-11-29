@@ -15,6 +15,14 @@ const base = {
   focusable: false,
 };
 
+export const UploadIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 16V4" />
+    <path d="m7 9 5-5 5 5" />
+    <path d="M5 21h14" />
+  </svg>
+);
+
 export const PencilIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M12 20h9" />

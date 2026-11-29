@@ -8,6 +8,7 @@ import {
   RedoIcon,
   TrashIcon,
   UndoIcon,
+  UploadIcon,
 } from './icons';
 import { FOCUS_RING, SELECT } from './styles';
 
@@ -35,6 +36,8 @@ export interface ToolbarProps {
   onClear: () => void;
   onExportPng: () => void;
   onCopyLink: () => void;
+  onSaveToServer: () => void;
+  saving: boolean;
 }
 
 export function Toolbar(props: ToolbarProps) {
@@ -118,6 +121,18 @@ export function Toolbar(props: ToolbarProps) {
 
       {/* Output: pushed to the right */}
       <div className="ml-auto flex items-center gap-2">
+        <button
+          type="button"
+          className={TEXT_BUTTON}
+          onClick={props.onSaveToServer}
+          disabled={props.saving}
+          aria-busy={props.saving}
+          aria-label="Save to server"
+          title="Save to server"
+        >
+          <UploadIcon />
+          <span>{props.saving ? 'Saving…' : 'Save'}</span>
+        </button>
         <button type="button" className={TEXT_BUTTON} onClick={props.onExportPng}>
           <DownloadIcon />
           <span>PNG</span>

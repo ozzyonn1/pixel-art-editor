@@ -16,6 +16,8 @@ function renderToolbar(overrides: Partial<ToolbarProps> = {}) {
     onClear: vi.fn(),
     onExportPng: vi.fn(),
     onCopyLink: vi.fn(),
+    onSaveToServer: vi.fn(),
+    saving: false,
     ...overrides,
   };
   render(<Toolbar {...props} />);
