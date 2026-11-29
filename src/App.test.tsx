@@ -19,6 +19,72 @@ function canvas() {
   return screen.getByRole('application');
 }
 
+const SERVER_ID = '3f1c2a7e-8b1d-4c3a-9e2f-5a6b7c8d9e0f';
+
+describe('App server integration', () => {
+  it('saves to the server and points the share link at the saved artwork', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ id: SERVER_ID }), {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save to server' }));
+    expect(await screen.findByText(/Saved\. The share link now points/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Share link' }));
+    expect(await screen.findByText('Server link copied.')).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith(`http://localhost:3000/artworks/${SERVER_ID}`);
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps the URL-hash link when the server is unreachable', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save to server' }));
+    expect(await screen.findByText(/The server is unreachable/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Share link' })).toBeEnabled();
+    vi.unstubAllGlobals();
+  });
+
+  it('loads an artwork named in the ?artwork= query parameter', async () => {
+    window.history.replaceState(null, '', `/?artwork=${SERVER_ID}`);
+    const payload = {
+      id: SERVER_ID,
+      width: 16,
+      height: 16,
+      palette: ['#ff004d'],
+      pixels: Buffer.alloc(256, 1).toString('base64url'),
+      createdAt: '2024-01-01T00:00:00.000Z',
+    };
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+
+    expect(await screen.findByText('Loaded from server.')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Grid size' })).toHaveValue('16');
+    expect(fetchMock.mock.calls[0][0]).toBe(`http://localhost:3000/artworks/${SERVER_ID}`);
+    vi.unstubAllGlobals();
+  });
+
+  it('shows a message when the requested artwork does not exist', async () => {
+    window.history.replaceState(null, '', `/?artwork=${SERVER_ID}`);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 404 })));
+    render(<App />);
+
+    expect(await screen.findByText(/could not be loaded \(404\)/)).toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('App', () => {
   it('renders the editor with a default 32x32 grid', () => {
     render(<App />);
