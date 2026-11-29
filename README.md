@@ -55,12 +55,12 @@ Shortcuts are ignored while focus is in a text or select field. The same list is
 The artwork is stored in the URL hash, so nothing is sent to a server:
 
 ```
-https://<host>/#v1.<size>.<colors>.<data>
+https://<host>/#v2.<size>.<colors>.<data>
 ```
 
 - `size` is 16, 32 or 64.
 - `colors` lists the distinct colors in first-use order, without `#`.
-- `data` is base64url of one byte per pixel. `0` is transparent; `n` is color `n` from the list.
+- `data` is base64url of run-length pairs `[count, index]`: `count` is 1–255 and `index` is `0` for transparent or `n` for color `n` from the list. Runs go in row-major order, so an empty grid is a single short run. Older `v1` links still open.
 
 The address bar updates on every change, so copying the address is the same as copying the share link. **Copy share link** puts the full URL on the clipboard. Opening a link with a valid hash restores the artwork. An invalid hash is ignored and you get a blank grid.
 

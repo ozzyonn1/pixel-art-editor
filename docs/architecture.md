@@ -59,10 +59,10 @@ Snapshots are cheap because documents are never mutated: a new grid array is cre
 
 ## Share link
 
-`src/utils/encoding.ts` stores the artwork in `location.hash` as `v1.<size>.<colors>.<data>`:
+`src/utils/encoding.ts` stores the artwork in `location.hash` as `v2.<size>.<colors>.<data>`:
 
 - `colors` lists the distinct colors in first-use order.
-- `data` is base64url of one byte per pixel: `0` means transparent, `n` means `colors[n-1]`.
+- `data` is base64url of run-length pairs `[count, index]`: `index` 0 means transparent, `n` means `colors[n-1]`, and `count` is 1–255. Legacy `v1` links (one byte per pixel) still decode.
 
 On load, `readDocumentFromHash` decodes and validates the hash. Invalid input falls back to a blank 32×32 grid. The app writes the hash back on every change with `history.replaceState`, so the address bar is always a valid share link.
 
