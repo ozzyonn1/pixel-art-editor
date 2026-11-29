@@ -3,15 +3,15 @@ import { DataSource, type DataSourceOptions } from 'typeorm';
 import { Artwork } from '../artworks/artwork.entity';
 
 /**
- * Connection settings come from the environment. Defaults match docker-compose.yml
- * so the CLI and the app work out of the box against the compose database.
+ * Connection settings come from the environment (see .env.example). No password is
+ * hard-coded; the database must be configured explicitly.
  */
 export const dataSourceOptions: DataSourceOptions = {
   type: 'postgres',
   host: process.env.DATABASE_HOST ?? 'localhost',
   port: Number(process.env.DATABASE_PORT ?? 5432),
   username: process.env.DATABASE_USER ?? 'pixelsmith',
-  password: process.env.DATABASE_PASSWORD ?? 'pixelsmith',
+  password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_NAME ?? 'pixelsmith',
   entities: [Artwork],
   migrations: [__dirname + '/migrations/*.{ts,js}'],

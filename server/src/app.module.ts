@@ -15,7 +15,7 @@ class HealthController {
 }
 
 @Module({
-  imports: [TypeOrmModule.forRoot(dataSourceOptions), ArtworksModule],
+  imports: [TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }), ArtworksModule],
   controllers: [HealthController],
 })
 export class AppModule {}
